@@ -130,7 +130,7 @@ function checkoutBranch(target: string): string | undefined {
 }
 
 function git(cwd: string, args: string[]): { status: number; stdout: string } {
-  const result = spawnSync("git", ["-c", "user.email=codeworld@example.com", "-c", "user.name=CODEWORLD", ...args], {
+  const result = spawnSync("/usr/bin/git", ["-c", "user.email=codeworld@example.com", "-c", "user.name=CODEWORLD", ...args], {
     cwd,
     encoding: "utf8"
   });

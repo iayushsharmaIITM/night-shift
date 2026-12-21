@@ -130,4 +130,4 @@ async function load() {
 }
 
 addEventListener("resize", draw);
-load();
+void load();

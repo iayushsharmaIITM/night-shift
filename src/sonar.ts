@@ -87,7 +87,7 @@ export async function querySonarQualityGate(env: NodeJS.ProcessEnv = process.env
 
 export function handoffToTirion(promptFile: string): Promise<void> {
   return new Promise((resolve) => {
-    const child = spawn("tirion", ["--prompt", promptFile], { stdio: "ignore" });
+    const child = spawn("/usr/bin/env", ["tirion", "--prompt", promptFile], { stdio: "ignore" });
     child.on("error", () => resolve());
     child.on("exit", () => resolve());
   });

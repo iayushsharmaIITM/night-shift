@@ -38,7 +38,7 @@ ul { padding-left: 18px; }
 #directory button.breach { border-left-color: var(--breach); }
 #directory button.watch { border-left-color: var(--watch); }
 #directory button.selected, #directory button:focus { background: #10241f; outline: 1px solid var(--clear); }
-pre { white-space: pre-wrap; color: #b7d8cc; font: 12px/1.55 inherit; max-height: 260px; overflow: auto; }
+pre { white-space: pre-wrap; color: #b7d8cc; font-size: 12px; line-height: 1.55; font-family: inherit; max-height: 260px; overflow: auto; }
 .breach { color: var(--breach); } .watch { color: var(--watch); } .clear { color: var(--clear); }
 @media (max-width: 900px) {
   header { align-items: start; flex-wrap: wrap; }

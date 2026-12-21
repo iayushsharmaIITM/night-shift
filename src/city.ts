@@ -104,7 +104,7 @@ function inspect(source: string, file: string): string[] {
 }
 
 function importSpecifiers(source: string): string[] {
-  return [...source.matchAll(/(?:import|export)\s+(?:type\s+)?(?:[^"'`]*?\sfrom\s+)?["'](\.[^"']+)["']/g)].map((match) => match[1]);
+  return [...source.matchAll(/\bfrom\s+["'](\.[^"']+)["']/g)].map((match) => match[1]);
 }
 
 function traceRoads(buildings: readonly Building[], imports: ReadonlyMap<string, readonly string[]>, root: string): Road[] {

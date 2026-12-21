@@ -3,6 +3,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import test from "node:test";
 import { AgentWorkflowRunner, FileOmegaDurableTaskJournalStore, tool, type AgentWorkflow } from "@future-agi/omega-core";
 import { surveyCity } from "./city.js";
 import { NIGHT_SHIFT_BRANCH } from "./crew.js";
@@ -10,6 +11,7 @@ import { querySonarQualityGate, releaseDecision, type FetchLike, type SonarRepor
 import { runShift } from "./shift.js";
 import { runUnattended } from "./unattended.js";
 
+test("codeworld night shift", async () => {
 delete process.env.SONARQUBE_TOKEN;
 delete process.env.SONARQUBE_PROJECT_KEY;
 
@@ -159,6 +161,7 @@ await rm(crashState, { recursive: true, force: true });
 await rm(replayDir, { recursive: true, force: true });
 await rm(watchState, { recursive: true, force: true });
 console.log("codeworld tests passed");
+});
 
 function sonarFetch(): FetchLike {
   return async (input) => {
@@ -171,7 +174,7 @@ function sonarFetch(): FetchLike {
 }
 
 function git(cwd: string, args: string[]): { status: number; stdout: string } {
-  const result = spawnSync("git", ["-c", "user.email=codeworld@example.com", "-c", "user.name=CODEWORLD", ...args], { cwd, encoding: "utf8" });
+  const result = spawnSync("/usr/bin/git", ["-c", "user.email=codeworld@example.com", "-c", "user.name=CODEWORLD", ...args], { cwd, encoding: "utf8" });
   return { status: result.status ?? 1, stdout: result.stdout ?? "" };
 }
 
@@ -188,8 +191,8 @@ async function withState<T>(dir: string, body: () => Promise<T>): Promise<T> {
 function runCli(args: string[], stateDir: string): Promise<{ code: number | null; stderr: string }> {
   const env: NodeJS.ProcessEnv = { ...process.env, CODEWORLD_STATE_DIR: stateDir, SONARQUBE_TOKEN: "", SONARQUBE_PROJECT_KEY: "" };
   return new Promise((resolve) => {
-    const child = spawn(path.join(project, "node_modules", ".bin", "tsx"), ["src/cli.ts", ...args], {
-      cwd: project,
+    const child = spawn(path.join(process.cwd(), "node_modules", ".bin", "tsx"), ["src/cli.ts", ...args], {
+      cwd: process.cwd(),
       env,
       stdio: ["ignore", "pipe", "pipe"]
     });
