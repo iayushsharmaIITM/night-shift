@@ -1,20 +1,21 @@
 {
-  "name": "night-shift",
+  "name": "codeworld",
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "tsx quickstart.ts",
+    "start": "tsx src/server.ts",
+    "shift": "tsx src/cli.ts",
+    "unattended": "tsx src/unattended.ts",
+    "test": "tsx src/shift.test.ts",
     "typecheck": "tsc --noEmit",
     "validate": "omega validate --spec omega.agent.json --json",
     "workflow": "omega workflow run omega.workflow.json --input \"hello\" --json",
-    "framework": "omega framework check .omega/framework/night-shift/omega.framework.json --json",
+    "framework": "omega framework check .omega/framework/codeworld/omega.framework.json --json",
     "check:scaffold": "tsx scripts/check-scaffold.ts",
     "prepack": "npm run check:scaffold"
   },
   "dependencies": {
-    "@future-agi/omega-core": "1.8.3",
-    "@future-agi/omega-memory": "^1.8.3",
-    "@future-agi/omega-sdk": "^1.8.3"
+    "@future-agi/omega-core": "1.9.0"
   },
   "devDependencies": {
     "@types/node": "^22.15.21",

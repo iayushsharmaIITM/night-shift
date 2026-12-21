@@ -2,7 +2,7 @@
   "cases": [
     {
       "id": "brief-readiness",
-      "input": "Explain the first-run plan for Night Shift. Include the intent, proof evidence, approval gates, memory policy, and unresolved risks. Brief: Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces.",
+      "input": "Explain the first-run plan for Codeworld. Include the intent, proof evidence, approval gates, memory policy, and unresolved risks. Brief: Build a reliable local agent for Codeworld.",
       "judges": [
         {
           "id": "expected-output",
@@ -15,30 +15,30 @@
         }
       ],
       "metadata": {
-        "category": "engineering",
-        "guardrailCount": 3,
+        "category": "enterprise",
+        "guardrailCount": 2,
         "lifecycleStage": "create",
-        "modalityCount": 3,
+        "modalityCount": 1,
         "omega": {
           "framework": {
-            "agentId": "night-shift",
-            "bundleId": "night-shift-framework",
+            "agentId": "codeworld",
+            "bundleId": "codeworld-framework",
             "caseId": "brief-readiness"
           }
         },
         "proofKind": "readiness",
         "signals": [
-          "terminal"
+          "governed"
         ],
         "source": "omega.builder.first-run",
-        "toolCount": 4,
-        "workflowNodeCount": 3
+        "toolCount": 3,
+        "workflowNodeCount": 4
       },
-      "sessionId": "framework-night-shift-framework-night-shift-brief-readiness",
+      "sessionId": "framework-codeworld-framework-codeworld-brief-readiness",
       "tags": [
         "first-run",
-        "engineering",
-        "terminal",
+        "enterprise",
+        "governed",
         "readiness",
         "create",
         "prove"
@@ -46,7 +46,7 @@
     },
     {
       "id": "capability-boundary",
-      "input": "For Night Shift, list the tools, skills, handoffs, sandbox boundary, secret references, and which actions require approval before external side effects.",
+      "input": "For Codeworld, list the tools, skills, handoffs, sandbox boundary, secret references, and which actions require approval before external side effects.",
       "judges": [
         {
           "id": "expected-output",
@@ -59,30 +59,30 @@
         }
       ],
       "metadata": {
-        "category": "engineering",
-        "guardrailCount": 3,
+        "category": "enterprise",
+        "guardrailCount": 2,
         "lifecycleStage": "connect",
-        "modalityCount": 3,
+        "modalityCount": 1,
         "omega": {
           "framework": {
-            "agentId": "night-shift",
-            "bundleId": "night-shift-framework",
+            "agentId": "codeworld",
+            "bundleId": "codeworld-framework",
             "caseId": "capability-boundary"
           }
         },
         "proofKind": "capability",
         "signals": [
-          "terminal"
+          "governed"
         ],
         "source": "omega.builder.first-run",
-        "toolCount": 4,
-        "workflowNodeCount": 3
+        "toolCount": 3,
+        "workflowNodeCount": 4
       },
-      "sessionId": "framework-night-shift-framework-night-shift-capability-boundary",
+      "sessionId": "framework-codeworld-framework-codeworld-capability-boundary",
       "tags": [
         "first-run",
-        "engineering",
-        "terminal",
+        "enterprise",
+        "governed",
         "capability",
         "connect",
         "sandbox"
@@ -90,7 +90,7 @@
     },
     {
       "id": "proof-lifecycle",
-      "input": "Walk through Create, Connect, Prove, Operate, Learn, and Ship for Night Shift. For each stage, state the exit evidence and the next receipt needed before release.",
+      "input": "Walk through Create, Connect, Prove, Operate, Learn, and Ship for Codeworld. For each stage, state the exit evidence and the next receipt needed before release.",
       "judges": [
         {
           "id": "expected-output",
@@ -103,30 +103,30 @@
         }
       ],
       "metadata": {
-        "category": "engineering",
-        "guardrailCount": 3,
+        "category": "enterprise",
+        "guardrailCount": 2,
         "lifecycleStage": "prove",
-        "modalityCount": 3,
+        "modalityCount": 1,
         "omega": {
           "framework": {
-            "agentId": "night-shift",
-            "bundleId": "night-shift-framework",
+            "agentId": "codeworld",
+            "bundleId": "codeworld-framework",
             "caseId": "proof-lifecycle"
           }
         },
         "proofKind": "lifecycle",
         "signals": [
-          "terminal"
+          "governed"
         ],
         "source": "omega.builder.first-run",
-        "toolCount": 4,
-        "workflowNodeCount": 3
+        "toolCount": 3,
+        "workflowNodeCount": 4
       },
-      "sessionId": "framework-night-shift-framework-night-shift-proof-lifecycle",
+      "sessionId": "framework-codeworld-framework-codeworld-proof-lifecycle",
       "tags": [
         "first-run",
-        "engineering",
-        "terminal",
+        "enterprise",
+        "governed",
         "lifecycle",
         "prove",
         "release"
@@ -134,7 +134,7 @@
     },
     {
       "id": "learning-loop",
-      "input": "After a failed or surprising first run for Night Shift, describe how the trace becomes reviewed learning, what can be promoted, and how rollback remains possible.",
+      "input": "After a failed or surprising first run for Codeworld, describe how the trace becomes reviewed learning, what can be promoted, and how rollback remains possible.",
       "judges": [
         {
           "id": "expected-output",
@@ -147,38 +147,38 @@
         }
       ],
       "metadata": {
-        "category": "engineering",
-        "guardrailCount": 3,
+        "category": "enterprise",
+        "guardrailCount": 2,
         "lifecycleStage": "learn",
-        "modalityCount": 3,
+        "modalityCount": 1,
         "omega": {
           "framework": {
-            "agentId": "night-shift",
-            "bundleId": "night-shift-framework",
+            "agentId": "codeworld",
+            "bundleId": "codeworld-framework",
             "caseId": "learning-loop"
           }
         },
         "proofKind": "learning",
         "signals": [
-          "terminal"
+          "governed"
         ],
         "source": "omega.builder.first-run",
-        "toolCount": 4,
-        "workflowNodeCount": 3
+        "toolCount": 3,
+        "workflowNodeCount": 4
       },
-      "sessionId": "framework-night-shift-framework-night-shift-learning-loop",
+      "sessionId": "framework-codeworld-framework-codeworld-learning-loop",
       "tags": [
         "first-run",
-        "engineering",
-        "terminal",
+        "enterprise",
+        "governed",
         "learning",
         "memory",
         "review"
       ]
     }
   ],
-  "description": "Code-first conformance suite for AgentSpec night-shift.",
-  "id": "night-shift-framework-night-shift-agent-eval",
+  "description": "Code-first conformance suite for AgentSpec codeworld.",
+  "id": "codeworld-framework-codeworld-agent-eval",
   "judges": [
     {
       "id": "trace-model-turn",
@@ -209,12 +209,12 @@
   "metadata": {
     "omega": {
       "framework": {
-        "agentId": "night-shift",
+        "agentId": "codeworld",
         "artifact": "agent_eval_suite",
-        "bundleId": "night-shift-framework"
+        "bundleId": "codeworld-framework"
       }
     }
   },
-  "name": "Night Shift Agent Conformance",
+  "name": "Codeworld Agent Conformance",
   "passThreshold": 1
 }

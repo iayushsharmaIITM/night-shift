@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CODEWORLD</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="signal">NIGHT SHIFT / REPOSITORY CITY</p>
+      <h1>CODEWORLD</h1>
+    </div>
+    <p class="legend" aria-hidden="true"><span class="swatch breach"></span>breach <span class="swatch watch"></span>watch <span class="swatch clear"></span>clear <span class="swatch road"></span>import road</p>
+    <dl id="stats"></dl>
+  </header>
+  <main>
+    <canvas id="city" aria-label="City map. Choose a building from the directory."></canvas>
+    <aside>
+      <section>
+        <p class="signal">SELECTED BUILDING</p>
+        <h2 id="building-name">Awaiting survey</h2>
+        <p id="building-detail">Run the night shift to populate the city.</p>
+        <ul id="findings"></ul>
+      </section>
+      <section>
+        <p class="signal">PROPOSED PATCH</p>
+        <p id="patch-status">No patch yet.</p>
+        <pre id="patch">Run npm run shift to prepare safe repairs.</pre>
+      </section>
+      <section>
+        <p class="signal">DIRECTORY</p>
+        <ul id="directory"></ul>
+      </section>
+      <section>
+        <p class="signal">MORNING REPORT</p>
+        <pre id="report">No report yet.</pre>
+      </section>
+      <section>
+        <p class="signal">RUN LOG</p>
+        <pre id="log"></pre>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

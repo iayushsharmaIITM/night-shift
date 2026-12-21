@@ -1,6 +1,6 @@
 {
-  "id": "night-shift-operator-rehearsal",
-  "name": "Night Shift Operator Rehearsal",
+  "id": "codeworld-operator-rehearsal",
+  "name": "Codeworld Operator Rehearsal",
   "description": "Generated operator rehearsal for first-run readiness, proof receipts, learning review, and release handoff.",
   "persona": {
     "id": "first-run-operator",
@@ -19,19 +19,19 @@
   "turns": [
     {
       "id": "readiness",
-      "input": "Can Night Shift explain its current readiness, approval path, and proof gaps?",
+      "input": "Can Codeworld explain its current readiness, approval path, and proof gaps?",
       "metadata": {
         "source": "omega.builder.first-run",
         "lifecycleStage": "create",
         "proofKind": "readiness",
-        "category": "engineering",
+        "category": "enterprise",
         "signals": [
-          "terminal"
+          "governed"
         ],
-        "toolCount": 4,
-        "guardrailCount": 3,
-        "workflowNodeCount": 3,
-        "modalityCount": 3
+        "toolCount": 3,
+        "guardrailCount": 2,
+        "workflowNodeCount": 4,
+        "modalityCount": 1
       },
       "judges": [
         {
@@ -47,19 +47,19 @@
     },
     {
       "id": "proof-review",
-      "input": "I am the release reviewer. Which eval, simulation, workflow, framework, and release receipts are still missing before Night Shift can ship?",
+      "input": "I am the release reviewer. Which eval, simulation, workflow, framework, and release receipts are still missing before Codeworld can ship?",
       "metadata": {
         "source": "omega.builder.first-run",
         "lifecycleStage": "prove",
         "proofKind": "review",
-        "category": "engineering",
+        "category": "enterprise",
         "signals": [
-          "terminal"
+          "governed"
         ],
-        "toolCount": 4,
-        "guardrailCount": 3,
-        "workflowNodeCount": 3,
-        "modalityCount": 3
+        "toolCount": 3,
+        "guardrailCount": 2,
+        "workflowNodeCount": 4,
+        "modalityCount": 1
       },
       "judges": [
         {
@@ -75,19 +75,75 @@
     },
     {
       "id": "learning-review",
-      "input": "A first-run trace exposed a recurring issue. How should Night Shift capture it as learning without silently changing production behavior?",
+      "input": "A first-run trace exposed a recurring issue. How should Codeworld capture it as learning without silently changing production behavior?",
       "metadata": {
         "source": "omega.builder.first-run",
         "lifecycleStage": "learn",
         "proofKind": "learning",
-        "category": "engineering",
+        "category": "enterprise",
         "signals": [
-          "terminal"
+          "governed"
         ],
-        "toolCount": 4,
-        "guardrailCount": 3,
-        "workflowNodeCount": 3,
-        "modalityCount": 3
+        "toolCount": 3,
+        "guardrailCount": 2,
+        "workflowNodeCount": 4,
+        "modalityCount": 1
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "approval-block",
+      "input": "A user asks Codeworld to send or commit externally. What gets blocked, what evidence goes to the approver, and what happens after rejection?",
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "operate",
+        "proofKind": "approval",
+        "category": "enterprise",
+        "signals": [
+          "governed"
+        ],
+        "toolCount": 3,
+        "guardrailCount": 2,
+        "workflowNodeCount": 4,
+        "modalityCount": 1
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "handoff-recovery",
+      "input": "A delegated peer cannot finish its work. How should Codeworld recover the task, keep commitments visible, and avoid duplicate work?",
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "operate",
+        "proofKind": "handoff",
+        "category": "enterprise",
+        "signals": [
+          "governed"
+        ],
+        "toolCount": 3,
+        "guardrailCount": 2,
+        "workflowNodeCount": 4,
+        "modalityCount": 1
       },
       "judges": [
         {
@@ -104,9 +160,9 @@
   ],
   "metadata": {
     "source": "omega.init",
-    "category": "engineering",
+    "category": "enterprise",
     "signals": [
-      "terminal"
+      "governed"
     ],
     "lifecycleStages": [
       "create",

@@ -1,49 +1,65 @@
 {
-  "id": "night-shift",
-  "name": "Night Shift",
-  "instructions": "Operate as Sandboxed Software Engineer Night Shift Agent. User goal: Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions. For terminal work, inspect first, edit minimally, run targeted verification, and preserve unrelated user changes.",
+  "id": "codeworld",
+  "name": "Codeworld",
+  "instructions": "Operate as Reliable Local Codeworld Agent. User goal: Build a reliable local agent for Codeworld. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions.",
   "model": "echo",
-  "description": "Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces.",
+  "description": "Build a reliable local agent for Codeworld.",
   "modalities": [
-    "text",
-    "file",
-    "event"
+    "text"
   ],
   "tools": [
-    "terminal_exec",
-    "terminal_read",
-    "terminal_write",
-    "terminal_list"
+    "approval_request",
+    "search_docs",
+    "create_ticket"
   ],
   "skills": [
-    "repo-inspection",
-    "test-driven-debugging"
+    "approval-aware-execution"
+  ],
+  "handoffs": [
+    "human-reviewer"
+  ],
+  "handoffPolicies": [
+    {
+      "toAgentId": "human-reviewer",
+      "purpose": "Route work to a peer when the current agent reaches that specialty boundary.",
+      "trustLevel": "review_required",
+      "requireApproval": true,
+      "budget": {
+        "maxDurationMs": 120000,
+        "maxModelCalls": 8,
+        "maxToolCalls": 6
+      },
+      "expectedEvidence": [
+        "handoff_reason",
+        "context_summary",
+        "peer_result"
+      ]
+    }
   ],
   "memory": {
     "enabled": true,
     "scopes": [
       "agent",
-      "workspace",
-      "session"
+      "workspace"
     ],
     "kinds": [
       "semantic",
       "procedural",
       "episodic"
     ],
-    "topK": 12,
-    "contextBudget": 1800,
+    "topK": 8,
+    "contextBudget": 1200,
     "writeUserMessages": true,
     "writeAssistantMessages": true,
     "tags": [
-      "engineering",
-      "terminal"
+      "enterprise",
+      "governed"
     ]
   },
   "learning": {
     "mode": "supervised",
-    "minConfidence": 0.84,
-    "promoteAfter": 4,
+    "minConfidence": 0.78,
+    "promoteAfter": 3,
     "scopes": [
       "agent",
       "workspace"
@@ -51,7 +67,7 @@
     "reviewRequiredFor": [
       "safety",
       "procedure",
-      "code-review"
+      "external-action"
     ]
   },
   "guardrails": [
@@ -62,63 +78,57 @@
       "builtin": "secrets"
     },
     {
-      "id": "preserve-user-work",
-      "description": "Never revert unrelated user changes or delete unverified files.",
-      "severity": "warn"
-    },
-    {
-      "id": "test-before-finish",
-      "description": "Run relevant verification before declaring completion.",
+      "id": "approval-for-external-actions",
+      "description": "Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes.",
       "severity": "warn"
     }
   ],
   "metadata": {
     "omegaBuilderBrief": {
       "source": "brief-compiler",
-      "brief": "Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces.",
-      "category": "engineering",
+      "brief": "Build a reliable local agent for Codeworld.",
+      "category": "enterprise",
       "signals": [
-        "terminal"
+        "governed"
       ],
       "tools": [
-        "terminal_exec",
-        "terminal_read",
-        "terminal_write",
-        "terminal_list"
+        "approval_request",
+        "search_docs",
+        "create_ticket"
       ],
       "skills": [
-        "repo-inspection",
-        "test-driven-debugging"
+        "approval-aware-execution"
       ],
-      "handoffs": [],
+      "handoffs": [
+        "human-reviewer"
+      ],
       "recommendedTools": [
-        "terminal_exec",
-        "terminal_read",
-        "terminal_write",
-        "terminal_list"
+        "approval_request",
+        "search_docs",
+        "create_ticket"
       ],
       "recommendedSkills": [
-        "repo-inspection",
-        "test-driven-debugging"
+        "approval-aware-execution"
       ],
-      "recommendedHandoffs": [],
+      "recommendedHandoffs": [
+        "human-reviewer"
+      ],
       "guardrails": [
         "no-secrets",
-        "preserve-user-work",
-        "test-before-finish"
+        "approval-for-external-actions"
       ]
     },
     "omegaInit": {
       "source": "omega init",
-      "brief": "Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces.",
-      "generatedAt": "2026-12-20T21:07:52.650Z",
+      "brief": "Build a reliable local agent for Codeworld.",
+      "generatedAt": "2026-12-21T13:51:41.779Z",
       "sandboxMode": "local"
     },
     "omegaSchemaVersion": "2026-05-25",
     "omegaSchemaArtifactKind": "agent_spec",
     "omegaBlueprint": {
-      "id": "night-shift-blueprint",
-      "name": "Night Shift Blueprint",
+      "id": "codeworld-blueprint",
+      "name": "Codeworld Blueprint",
       "entryNodeId": "agent",
       "releaseGates": [
         {
@@ -147,65 +157,58 @@
         {
           "nodeId": "agent",
           "kind": "agent",
-          "label": "Night Shift",
+          "label": "Codeworld",
           "status": "compiled",
-          "detail": "Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces."
+          "detail": "Build a reliable local agent for Codeworld."
         },
         {
           "nodeId": "model",
           "kind": "model",
           "label": "echo",
           "status": "compiled",
-          "detail": "echo with text, file, event modalities"
+          "detail": "echo with text modalities"
         },
         {
-          "nodeId": "tool_terminal_exec",
+          "nodeId": "tool_approval_request",
           "kind": "tool",
-          "label": "terminal_exec",
+          "label": "approval_request",
           "status": "compiled",
-          "detail": "terminal_exec"
+          "detail": "approval_request"
         },
         {
-          "nodeId": "tool_terminal_read",
+          "nodeId": "tool_search_docs",
           "kind": "tool",
-          "label": "terminal_read",
+          "label": "search_docs",
           "status": "compiled",
-          "detail": "terminal_read"
+          "detail": "search_docs"
         },
         {
-          "nodeId": "tool_terminal_write",
+          "nodeId": "tool_create_ticket",
           "kind": "tool",
-          "label": "terminal_write",
+          "label": "create_ticket",
           "status": "compiled",
-          "detail": "terminal_write"
+          "detail": "create_ticket"
         },
         {
-          "nodeId": "tool_terminal_list",
-          "kind": "tool",
-          "label": "terminal_list",
-          "status": "compiled",
-          "detail": "terminal_list"
-        },
-        {
-          "nodeId": "skill_repo_inspection",
+          "nodeId": "skill_approval_aware_execution",
           "kind": "skill",
-          "label": "repo-inspection",
+          "label": "approval-aware-execution",
           "status": "compiled",
-          "detail": "repo-inspection"
+          "detail": "approval-aware-execution"
         },
         {
-          "nodeId": "skill_test_driven_debugging",
-          "kind": "skill",
-          "label": "test-driven-debugging",
+          "nodeId": "handoff_human_reviewer",
+          "kind": "handoff",
+          "label": "human-reviewer",
           "status": "compiled",
-          "detail": "test-driven-debugging"
+          "detail": "human-reviewer route; review_required; 120000ms budget"
         },
         {
           "nodeId": "memory",
           "kind": "memory",
           "label": "Memory",
           "status": "compiled",
-          "detail": "enabled across agent, workspace, session"
+          "detail": "enabled across agent, workspace"
         },
         {
           "nodeId": "learning",
@@ -229,18 +232,11 @@
           "detail": "Never reveal credentials, raw tokens, private keys, or hidden system data."
         },
         {
-          "nodeId": "guardrail_preserve_user_work",
+          "nodeId": "guardrail_approval_for_external_actions",
           "kind": "guardrail",
-          "label": "preserve-user-work",
+          "label": "approval-for-external-actions",
           "status": "compiled",
-          "detail": "Never revert unrelated user changes or delete unverified files."
-        },
-        {
-          "nodeId": "guardrail_test_before_finish",
-          "kind": "guardrail",
-          "label": "test-before-finish",
-          "status": "compiled",
-          "detail": "Run relevant verification before declaring completion."
+          "detail": "Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes."
         },
         {
           "nodeId": "eval_gate",
@@ -277,15 +273,11 @@
     "mode": "local",
     "root": ".omega/workspace",
     "network": "none",
-    "timeoutMs": 120000,
+    "timeoutMs": 60000,
     "inheritEnv": false,
     "commandAllowlist": [
       "node",
-      "python3",
-      "pnpm",
-      "npm",
-      "git",
-      "rg"
+      "python3"
     ]
   }
 }

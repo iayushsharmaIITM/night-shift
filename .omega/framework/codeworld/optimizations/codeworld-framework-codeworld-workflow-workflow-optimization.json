@@ -1,24 +1,24 @@
 {
   "agents": [
-    "../agents/night-shift.json"
+    "../agents/codeworld.json"
   ],
   "candidates": [
     {
       "agents": [
-        "../agents/night-shift.json"
+        "../agents/codeworld.json"
       ],
       "description": "Baseline candidate generated from a code-first Omega workflow.",
-      "id": "night-shift-workflow-baseline",
+      "id": "codeworld-workflow-baseline",
       "metadata": {
         "omega": {
           "framework": {
-            "bundleId": "night-shift-framework",
+            "bundleId": "codeworld-framework",
             "role": "baseline",
-            "workflowId": "night-shift-workflow"
+            "workflowId": "codeworld-workflow"
           }
         }
       },
-      "workflow": "../workflows/night-shift-workflow.json"
+      "workflow": "../workflows/codeworld-workflow.json"
     }
   ],
   "constraints": {
@@ -27,17 +27,17 @@
     "minScore": 1,
     "requireAllPassed": true
   },
-  "id": "night-shift-framework-night-shift-workflow-workflow-optimization",
+  "id": "codeworld-framework-codeworld-workflow-workflow-optimization",
   "metadata": {
     "omega": {
       "framework": {
-        "bundleId": "night-shift-framework",
+        "bundleId": "codeworld-framework",
         "optimizer": "workflow",
-        "workflowId": "night-shift-workflow"
+        "workflowId": "codeworld-workflow"
       }
     }
   },
   "workflowEvalSuites": [
-    "../workflow-evals/night-shift-framework-night-shift-workflow-workflow-eval.json"
+    "../workflow-evals/codeworld-framework-codeworld-workflow-workflow-eval.json"
   ]
 }

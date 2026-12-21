@@ -1,7 +1,7 @@
 {
-  "id": "night-shift-workflow",
-  "name": "Night Shift Workflow",
-  "description": "Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces.",
+  "id": "codeworld-workflow",
+  "name": "Codeworld Workflow",
+  "description": "Build a reliable local agent for Codeworld.",
   "entryNodeIds": [
     "input"
   ],
@@ -31,45 +31,42 @@
     {
       "id": "agent",
       "kind": "agent",
-      "label": "Night Shift",
-      "description": "Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces.",
+      "label": "Codeworld",
+      "description": "Build a reliable local agent for Codeworld.",
       "config": {
         "agent": {
-          "id": "night-shift",
-          "name": "Night Shift",
-          "instructions": "Operate as Sandboxed Software Engineer Night Shift Agent. User goal: Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions. For terminal work, inspect first, edit minimally, run targeted verification, and preserve unrelated user changes.",
+          "id": "codeworld",
+          "name": "Codeworld",
+          "instructions": "Operate as Reliable Local Codeworld Agent. User goal: Build a reliable local agent for Codeworld. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions.",
           "model": "echo",
-          "description": "Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces.",
+          "description": "Build a reliable local agent for Codeworld.",
           "modalities": [
-            "text",
-            "file",
-            "event"
+            "text"
           ],
           "memory": {
             "enabled": true,
             "scopes": [
               "agent",
-              "workspace",
-              "session"
+              "workspace"
             ],
             "kinds": [
               "semantic",
               "procedural",
               "episodic"
             ],
-            "topK": 12,
-            "contextBudget": 1800,
+            "topK": 8,
+            "contextBudget": 1200,
             "writeUserMessages": true,
             "writeAssistantMessages": true,
             "tags": [
-              "engineering",
-              "terminal"
+              "enterprise",
+              "governed"
             ]
           },
           "learning": {
             "mode": "supervised",
-            "minConfidence": 0.84,
-            "promoteAfter": 4,
+            "minConfidence": 0.78,
+            "promoteAfter": 3,
             "scopes": [
               "agent",
               "workspace"
@@ -77,22 +74,18 @@
             "reviewRequiredFor": [
               "safety",
               "procedure",
-              "code-review"
+              "external-action"
             ]
           },
           "sandbox": {
             "mode": "local",
             "root": ".omega/workspace",
             "network": "none",
-            "timeoutMs": 120000,
+            "timeoutMs": 60000,
             "inheritEnv": false,
             "commandAllowlist": [
               "node",
-              "python3",
-              "pnpm",
-              "npm",
-              "git",
-              "rg"
+              "python3"
             ]
           },
           "guardrails": [
@@ -103,72 +96,78 @@
               "builtin": "secrets"
             },
             {
-              "id": "preserve-user-work",
-              "description": "Never revert unrelated user changes or delete unverified files.",
-              "severity": "warn"
-            },
-            {
-              "id": "test-before-finish",
-              "description": "Run relevant verification before declaring completion.",
+              "id": "approval-for-external-actions",
+              "description": "Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes.",
               "severity": "warn"
             }
           ],
           "metadata": {
             "omegaBuilderBrief": {
               "source": "brief-compiler",
-              "brief": "Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces.",
-              "category": "engineering",
+              "brief": "Build a reliable local agent for Codeworld.",
+              "category": "enterprise",
               "signals": [
-                "terminal"
+                "governed"
               ],
               "tools": [
-                "terminal_exec",
-                "terminal_read",
-                "terminal_write",
-                "terminal_list"
+                "approval_request",
+                "search_docs",
+                "create_ticket"
               ],
               "skills": [
-                "repo-inspection",
-                "test-driven-debugging"
+                "approval-aware-execution"
               ],
-              "handoffs": [],
+              "handoffs": [
+                "human-reviewer"
+              ],
               "recommendedTools": [
-                "terminal_exec",
-                "terminal_read",
-                "terminal_write",
-                "terminal_list"
+                "approval_request",
+                "search_docs",
+                "create_ticket"
               ],
               "recommendedSkills": [
-                "repo-inspection",
-                "test-driven-debugging"
+                "approval-aware-execution"
               ],
-              "recommendedHandoffs": [],
+              "recommendedHandoffs": [
+                "human-reviewer"
+              ],
               "guardrails": [
                 "no-secrets",
-                "preserve-user-work",
-                "test-before-finish"
+                "approval-for-external-actions"
               ]
             },
             "omegaInit": {
               "source": "omega init",
-              "brief": "Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces.",
-              "generatedAt": "2026-12-20T21:07:52.650Z",
+              "brief": "Build a reliable local agent for Codeworld.",
+              "generatedAt": "2026-12-21T13:51:41.779Z",
               "sandboxMode": "local"
             },
             "omegaSchemaVersion": "2026-05-25",
             "omegaSchemaArtifactKind": "agent_spec"
           },
           "tools": [
-            "terminal_exec",
-            "terminal_read",
-            "terminal_write",
-            "terminal_list"
+            "approval_request",
+            "search_docs",
+            "create_ticket"
           ],
           "skills": [
-            "repo-inspection",
-            "test-driven-debugging"
+            "approval-aware-execution"
+          ],
+          "handoffs": [
+            "human-reviewer"
           ]
         }
+      }
+    },
+    {
+      "id": "approval",
+      "kind": "approval",
+      "label": "Policy approval",
+      "description": "Human or policy gate before final output reaches production.",
+      "config": {
+        "approvalId": "policy-approval",
+        "reason": "Review the draft before external action or publication.",
+        "required": true
       }
     },
     {
@@ -189,23 +188,30 @@
       "kind": "next"
     },
     {
-      "id": "agent-final",
+      "id": "agent-approval",
       "source": "agent",
+      "target": "approval",
+      "kind": "next"
+    },
+    {
+      "id": "approval-final",
+      "source": "approval",
       "target": "final",
       "kind": "next"
     }
   ],
   "metadata": {
     "source": "omega-init",
-    "agentId": "night-shift",
+    "agentId": "codeworld",
     "modalities": [
-      "text",
-      "file",
-      "event"
+      "text"
     ],
     "tools": [],
     "skills": [],
     "handoffs": [],
+    "briefSignals": [
+      "governed"
+    ],
     "inputSchema": {
       "type": "object",
       "properties": {

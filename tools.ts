@@ -7,18 +7,18 @@ const scaffoldToolInput = jsonObjectSchema({}, {
 
 export const scaffoldTools = [
   tool({
-    name: "terminal_exec",
-    description: "Run an approved terminal command in the configured sandbox.",
+    name: "approval_request",
+    description: "Create a reviewable approval request before external action.",
     inputSchema: scaffoldToolInput,
     annotations: {
-      title: "Terminal Exec",
-      readOnly: true,
+      title: "Approval Request",
+      readOnly: false,
       destructive: false,
       idempotent: true,
-      risk: "low",
+      risk: "high",
       approval: {
-        mode: "never",
-        reason: "Generated read-only scaffold tool."
+        mode: "always",
+        reason: "Generated approval or handoff tool stub must be reviewed before external action."
       },
       evidence: {
         required: true,
@@ -33,20 +33,20 @@ export const scaffoldTools = [
     async execute(input, context) {
       await context.learn({
         kind: "tool_success",
-        content: "terminal_exec scaffold tool returned placeholder evidence. Replace it with a real implementation before production.",
+        content: "approval_request scaffold tool returned placeholder evidence. Replace it with a real implementation before production.",
         confidence: 0.7,
-        source: "terminal_exec",
-        tags: ["omega-init", "tool-stub", "terminal_exec"]
+        source: "approval_request",
+        tags: ["omega-init", "tool-stub", "approval_request"]
       });
-      return scaffoldToolResult("terminal_exec", input, "stubbed");
+      return scaffoldToolResult("approval_request", input, "approval_required");
     }
   }),
   tool({
-    name: "terminal_read",
-    description: "Read files inside the configured sandbox.",
+    name: "search_docs",
+    description: "Search reviewed documentation.",
     inputSchema: scaffoldToolInput,
     annotations: {
-      title: "Terminal Read",
+      title: "Search Docs",
       readOnly: true,
       destructive: false,
       idempotent: true,
@@ -68,20 +68,20 @@ export const scaffoldTools = [
     async execute(input, context) {
       await context.learn({
         kind: "tool_success",
-        content: "terminal_read scaffold tool returned placeholder evidence. Replace it with a real implementation before production.",
+        content: "search_docs scaffold tool returned placeholder evidence. Replace it with a real implementation before production.",
         confidence: 0.7,
-        source: "terminal_read",
-        tags: ["omega-init", "tool-stub", "terminal_read"]
+        source: "search_docs",
+        tags: ["omega-init", "tool-stub", "search_docs"]
       });
-      return scaffoldToolResult("terminal_read", input, "stubbed");
+      return scaffoldToolResult("search_docs", input, "stubbed");
     }
   }),
   tool({
-    name: "terminal_write",
-    description: "Write files inside the configured sandbox.",
+    name: "create_ticket",
+    description: "Draft or create a support ticket after approval policy is satisfied.",
     inputSchema: scaffoldToolInput,
     annotations: {
-      title: "Terminal Write",
+      title: "Create Ticket",
       readOnly: true,
       destructive: false,
       idempotent: true,
@@ -103,47 +103,12 @@ export const scaffoldTools = [
     async execute(input, context) {
       await context.learn({
         kind: "tool_success",
-        content: "terminal_write scaffold tool returned placeholder evidence. Replace it with a real implementation before production.",
+        content: "create_ticket scaffold tool returned placeholder evidence. Replace it with a real implementation before production.",
         confidence: 0.7,
-        source: "terminal_write",
-        tags: ["omega-init", "tool-stub", "terminal_write"]
+        source: "create_ticket",
+        tags: ["omega-init", "tool-stub", "create_ticket"]
       });
-      return scaffoldToolResult("terminal_write", input, "stubbed");
-    }
-  }),
-  tool({
-    name: "terminal_list",
-    description: "List files or workspace entries inside the configured sandbox.",
-    inputSchema: scaffoldToolInput,
-    annotations: {
-      title: "Terminal List",
-      readOnly: true,
-      destructive: false,
-      idempotent: true,
-      risk: "low",
-      approval: {
-        mode: "never",
-        reason: "Generated read-only scaffold tool."
-      },
-      evidence: {
-        required: true,
-        kinds: ["argument_keys", "content_preview"],
-        maxPreviewChars: 1200
-      },
-      provenance: {
-        kind: "local",
-        source: "omega init"
-      }
-    },
-    async execute(input, context) {
-      await context.learn({
-        kind: "tool_success",
-        content: "terminal_list scaffold tool returned placeholder evidence. Replace it with a real implementation before production.",
-        confidence: 0.7,
-        source: "terminal_list",
-        tags: ["omega-init", "tool-stub", "terminal_list"]
-      });
-      return scaffoldToolResult("terminal_list", input, "stubbed");
+      return scaffoldToolResult("create_ticket", input, "stubbed");
     }
   })
 ];

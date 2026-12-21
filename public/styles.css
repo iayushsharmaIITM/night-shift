@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+  --ink: #d8fff1;
+  --muted: #77998d;
+  --line: #1e3f36;
+  --breach: #ff5d73;
+  --watch: #e6b84d;
+  --clear: #3dffe2;
+  --panel: rgba(5, 14, 16, .86);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #05080b; }
+header, main { display: flex; }
+header { justify-content: space-between; align-items: end; gap: 24px; padding: 22px 28px 10px; border-bottom: 1px solid var(--line); }
+h1, h2, p { margin: 0; }
+h1 { font-size: 42px; letter-spacing: .18em; font-weight: 500; }
+.signal { color: var(--clear); letter-spacing: .22em; font-size: 11px; }
+.legend { color: var(--muted); font-size: 12px; display: flex; gap: 8px; align-items: center; }
+.swatch { width: 10px; height: 10px; display: inline-block; margin-right: 4px; }
+.swatch.breach { background: var(--breach); }
+.swatch.watch { background: var(--watch); }
+.swatch.clear { background: #1f6f62; box-shadow: inset 0 0 0 1px var(--clear); }
+.swatch.road { background: var(--clear); height: 3px; }
+dl { display: flex; gap: 28px; margin: 0; }
+dt { color: var(--muted); font-size: 11px; }
+dd { margin: 4px 0 0; font-size: 24px; }
+main { height: calc(100vh - 103px); }
+canvas { flex: 1; display: block; cursor: crosshair; }
+canvas:focus { outline: 1px solid var(--clear); }
+aside { width: 390px; overflow: auto; border-left: 1px solid var(--line); background: var(--panel); }
+section { padding: 22px; border-bottom: 1px solid var(--line); }
+h2 { margin-top: 8px; font-size: 18px; overflow-wrap: anywhere; }
+#building-detail, #patch-status, li { color: var(--muted); font-size: 13px; line-height: 1.5; }
+ul { padding-left: 18px; }
+#directory { list-style: none; padding: 0; max-height: 220px; overflow: auto; }
+#directory button { width: 100%; text-align: left; color: var(--ink); background: transparent; border: 0; border-left: 3px solid var(--clear); padding: 6px 8px; font: inherit; cursor: pointer; }
+#directory button.breach { border-left-color: var(--breach); }
+#directory button.watch { border-left-color: var(--watch); }
+#directory button.selected, #directory button:focus { background: #10241f; outline: 1px solid var(--clear); }
+pre { white-space: pre-wrap; color: #b7d8cc; font: 12px/1.55 inherit; max-height: 260px; overflow: auto; }
+.breach { color: var(--breach); } .watch { color: var(--watch); } .clear { color: var(--clear); }
+@media (max-width: 900px) {
+  header { align-items: start; flex-wrap: wrap; }
+  main { display: block; height: auto; }
+  canvas { width: 100%; height: 62vh; }
+  aside { width: auto; }
+}

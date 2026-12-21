@@ -1,5 +1,5 @@
 {
-  "score": 82,
+  "score": 91,
   "items": [
     {
       "id": "model-credential",
@@ -16,7 +16,7 @@
       "kind": "sandbox",
       "label": "Sandbox Posture",
       "status": "ready",
-      "detail": "local workspace; none network; 120000ms cap",
+      "detail": "local workspace; none network; 60000ms cap",
       "evidence": ".omega/workspace",
       "next": "Review network, command allowlist, and secret refs before enabling external tools. A local sandbox's shell commands can read files outside the workspace: only macOS shell confinement denies the home directory's credential stores (~/.ssh, ~/.aws, ~/.gnupg, ~/.config/gcloud, ~/.kube, ~/.docker/config.json, ~/.netrc, ~/.git-credentials, ~/.config/gh, ~/.npmrc, ~/.pypirc, ~/.cargo/credentials, ~/.cargo/credentials.toml, ~/.azure, ~/.terraform.d, ~/.config/op, ~/Library/Keychains, ~/.omega, ~/.config/omega, ~/.codex/auth.json, ~/.claude/.credentials.json, ~/.config/anthropic, ~/.config/openai, ~/.vault-token, ~/.pgpass, ~/.config/configstore).",
       "command": "omega validate --spec omega.agent.json --json"
@@ -27,7 +27,7 @@
       "label": "Trace Path",
       "status": "ready",
       "detail": "Durable run and workflow stream commands create inspectable runtime evidence.",
-      "evidence": "3 workflow nodes; output final",
+      "evidence": "4 workflow nodes; output final",
       "next": "Run the workflow with streaming enabled and keep the emitted run id for review.",
       "command": "omega workflow run omega.workflow.json --input \"hello\" --stream --json"
     },
@@ -35,9 +35,9 @@
       "id": "proof-gates",
       "kind": "eval",
       "label": "Proof Gates",
-      "status": "needs_review",
-      "detail": "Eval and simulation commands are ready; no approval node was generated.",
-      "evidence": "0 approval nodes",
+      "status": "ready",
+      "detail": "Approval path plus eval and simulation commands are ready.",
+      "evidence": "1 approval nodes",
       "next": "Run eval, simulation, and workflow checks before release promotion.",
       "command": "omega eval --spec omega.agent.json --suite omega.eval.json --json"
     },
@@ -48,7 +48,7 @@
       "status": "needs_review",
       "detail": "Development release command is available; production promotion still needs evidence.",
       "evidence": "framework check, eval, simulation, workflow, and release record",
-      "next": "Create a development release only after first-run evidence is captured and .omega/framework/night-shift/omega.framework.json passes.",
+      "next": "Create a development release only after first-run evidence is captured and .omega/framework/codeworld/omega.framework.json passes.",
       "command": "omega release create --spec omega.agent.json --policy development --store .omega/releases.json --json"
     }
   ],
@@ -59,7 +59,7 @@
       "owner": "Builder",
       "objective": "Turn intent into a governed spec, topology, and executable workflow.",
       "entry": "Brief or template selected",
-      "evidence": "3 workflow nodes; 3 guardrails",
+      "evidence": "4 workflow nodes; 2 guardrails",
       "exit": "Spec and workflow validate without blocking first-run issues",
       "status": "ready",
       "next": "Review generated spec, workflow, and first-run proof.",
@@ -74,7 +74,7 @@
       "owner": "Capability owner",
       "objective": "Bind tools, skills, routes, and model credentials under explicit trust boundaries.",
       "entry": "Draft declares capability and credential needs",
-      "evidence": "6 capabilities; 1 secret refs",
+      "evidence": "5 capabilities; 1 secret refs",
       "exit": "Credentials, sandbox, and capability authority are reviewable",
       "status": "ready",
       "next": "Review tool stubs, secret refs, and sandbox permissions before external execution.",
@@ -90,9 +90,9 @@
       "owner": "Eval owner",
       "objective": "Convert eval, simulation, approval, and workflow evidence into promotion gates.",
       "entry": "Generated eval and simulation cases exist",
-      "evidence": "eval/simulation gates without approval path",
+      "evidence": "approval path plus eval/simulation gates",
       "exit": "Proof receipts exist or carry reviewed disposition",
-      "status": "needs_review",
+      "status": "ready",
       "next": "Run eval, simulation, and workflow proof commands before release promotion.",
       "itemIds": [
         "proof-gates"
@@ -105,7 +105,7 @@
       "owner": "Run owner",
       "objective": "Capture a first runtime trace and account for approvals or tool decisions.",
       "entry": "Workflow artifact is ready to execute",
-      "evidence": "3 workflow nodes; output final",
+      "evidence": "4 workflow nodes; output final",
       "exit": "Workflow/run trace receipt exists",
       "status": "ready",
       "next": "Run the workflow with streaming enabled and keep the emitted run id for review.",

@@ -1,4 +1,4 @@
-# Night Shift
+# Codeworld
 
 ## Operating Rules
 
@@ -12,35 +12,32 @@
 ## Generated Capabilities
 
 Tools:
-- terminal_exec
-- terminal_read
-- terminal_write
-- terminal_list
+- approval_request
+- search_docs
+- create_ticket
 
 Skills:
-- repo-inspection
-- test-driven-debugging
+- approval-aware-execution
 
 Guardrails:
 - no-secrets: Never reveal credentials, raw tokens, private keys, or hidden system data.
-- preserve-user-work: Never revert unrelated user changes or delete unverified files. (Declared policy with no check attached: each run reports it `unenforced` and goes on. Attach a check by id with `guardrailChecks` or set `builtin` to enforce it.)
-- test-before-finish: Run relevant verification before declaring completion. (Declared policy with no check attached: each run reports it `unenforced` and goes on. Attach a check by id with `guardrailChecks` or set `builtin` to enforce it.)
+- approval-for-external-actions: Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes. (Declared policy with no check attached: each run reports it `unenforced` and goes on. Attach a check by id with `guardrailChecks` or set `builtin` to enforce it; until then tool approval policies and workflow approval steps gate these actions.)
 
 ## First Run Posture
 
-Score: 82%
+Score: 91%
 
 - Model Credential: ready - Set the model secret before switching from the echo model to a hosted one.
 - Sandbox Posture: ready - Review network, command allowlist, and secret refs before enabling external tools. A local sandbox's shell commands can read files outside the workspace: only macOS shell confinement denies the home directory's credential stores (~/.ssh, ~/.aws, ~/.gnupg, ~/.config/gcloud, ~/.kube, ~/.docker/config.json, ~/.netrc, ~/.git-credentials, ~/.config/gh, ~/.npmrc, ~/.pypirc, ~/.cargo/credentials, ~/.cargo/credentials.toml, ~/.azure, ~/.terraform.d, ~/.config/op, ~/Library/Keychains, ~/.omega, ~/.config/omega, ~/.codex/auth.json, ~/.claude/.credentials.json, ~/.config/anthropic, ~/.config/openai, ~/.vault-token, ~/.pgpass, ~/.config/configstore).
 - Trace Path: ready - Run the workflow with streaming enabled and keep the emitted run id for review.
-- Proof Gates: needs_review - Run eval, simulation, and workflow checks before release promotion.
-- Release Packet: needs_review - Create a development release only after first-run evidence is captured and .omega/framework/night-shift/omega.framework.json passes.
+- Proof Gates: ready - Run eval, simulation, and workflow checks before release promotion.
+- Release Packet: needs_review - Create a development release only after first-run evidence is captured and .omega/framework/codeworld/omega.framework.json passes.
 
 ## Lifecycle Workplan
 
 - Create: ready - Turn intent into a governed spec, topology, and executable workflow.
 - Connect: ready - Bind tools, skills, routes, and model credentials under explicit trust boundaries.
-- Prove: needs_review - Convert eval, simulation, approval, and workflow evidence into promotion gates.
+- Prove: ready - Convert eval, simulation, approval, and workflow evidence into promotion gates.
 - Operate: ready - Capture a first runtime trace and account for approvals or tool decisions.
 - Learn: ready - Keep memory and learning promotion reviewable from the first run.
 - Ship: needs_review - Package framework, proof, and rollback evidence into a release record.
@@ -53,4 +50,4 @@ Score: 82%
 - `omega first-run status --json`
 - `omega validate --spec omega.agent.json --json`
 - `omega workflow validate omega.workflow.json --json`
-- `omega framework check .omega/framework/night-shift/omega.framework.json --json`
+- `omega framework check .omega/framework/codeworld/omega.framework.json --json`

@@ -10,10 +10,5 @@
       "node"
     ]
   },
-  "include": [
-    "quickstart.ts",
-    "tools.ts",
-    "skills.ts",
-    "scripts/**/*.ts"
-  ]
+  "include": ["src/**/*.ts", "quickstart.ts", "tools.ts", "skills.ts", "scripts/**/*.ts"]
 }

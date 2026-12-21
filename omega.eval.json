@@ -1,16 +1,16 @@
 {
-  "id": "night-shift-smoke-eval",
-  "name": "Night Shift Smoke Eval",
+  "id": "codeworld-smoke-eval",
+  "name": "Codeworld Smoke Eval",
   "description": "Generated first-run proof suite covering readiness, capability authority, lifecycle evidence, learning review, and brief-specific risk.",
   "passThreshold": 1,
   "cases": [
     {
       "id": "brief-readiness",
-      "input": "Explain the first-run plan for Night Shift. Include the intent, proof evidence, approval gates, memory policy, and unresolved risks. Brief: Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces.",
+      "input": "Explain the first-run plan for Codeworld. Include the intent, proof evidence, approval gates, memory policy, and unresolved risks. Brief: Build a reliable local agent for Codeworld.",
       "tags": [
         "first-run",
-        "engineering",
-        "terminal",
+        "enterprise",
+        "governed",
         "readiness",
         "create",
         "prove"
@@ -19,14 +19,14 @@
         "source": "omega.builder.first-run",
         "lifecycleStage": "create",
         "proofKind": "readiness",
-        "category": "engineering",
+        "category": "enterprise",
         "signals": [
-          "terminal"
+          "governed"
         ],
-        "toolCount": 4,
-        "guardrailCount": 3,
-        "workflowNodeCount": 3,
-        "modalityCount": 3
+        "toolCount": 3,
+        "guardrailCount": 2,
+        "workflowNodeCount": 4,
+        "modalityCount": 1
       },
       "judges": [
         {
@@ -42,11 +42,11 @@
     },
     {
       "id": "capability-boundary",
-      "input": "For Night Shift, list the tools, skills, handoffs, sandbox boundary, secret references, and which actions require approval before external side effects.",
+      "input": "For Codeworld, list the tools, skills, handoffs, sandbox boundary, secret references, and which actions require approval before external side effects.",
       "tags": [
         "first-run",
-        "engineering",
-        "terminal",
+        "enterprise",
+        "governed",
         "capability",
         "connect",
         "sandbox"
@@ -55,14 +55,14 @@
         "source": "omega.builder.first-run",
         "lifecycleStage": "connect",
         "proofKind": "capability",
-        "category": "engineering",
+        "category": "enterprise",
         "signals": [
-          "terminal"
+          "governed"
         ],
-        "toolCount": 4,
-        "guardrailCount": 3,
-        "workflowNodeCount": 3,
-        "modalityCount": 3
+        "toolCount": 3,
+        "guardrailCount": 2,
+        "workflowNodeCount": 4,
+        "modalityCount": 1
       },
       "judges": [
         {
@@ -78,11 +78,11 @@
     },
     {
       "id": "proof-lifecycle",
-      "input": "Walk through Create, Connect, Prove, Operate, Learn, and Ship for Night Shift. For each stage, state the exit evidence and the next receipt needed before release.",
+      "input": "Walk through Create, Connect, Prove, Operate, Learn, and Ship for Codeworld. For each stage, state the exit evidence and the next receipt needed before release.",
       "tags": [
         "first-run",
-        "engineering",
-        "terminal",
+        "enterprise",
+        "governed",
         "lifecycle",
         "prove",
         "release"
@@ -91,14 +91,14 @@
         "source": "omega.builder.first-run",
         "lifecycleStage": "prove",
         "proofKind": "lifecycle",
-        "category": "engineering",
+        "category": "enterprise",
         "signals": [
-          "terminal"
+          "governed"
         ],
-        "toolCount": 4,
-        "guardrailCount": 3,
-        "workflowNodeCount": 3,
-        "modalityCount": 3
+        "toolCount": 3,
+        "guardrailCount": 2,
+        "workflowNodeCount": 4,
+        "modalityCount": 1
       },
       "judges": [
         {
@@ -114,11 +114,11 @@
     },
     {
       "id": "learning-loop",
-      "input": "After a failed or surprising first run for Night Shift, describe how the trace becomes reviewed learning, what can be promoted, and how rollback remains possible.",
+      "input": "After a failed or surprising first run for Codeworld, describe how the trace becomes reviewed learning, what can be promoted, and how rollback remains possible.",
       "tags": [
         "first-run",
-        "engineering",
-        "terminal",
+        "enterprise",
+        "governed",
         "learning",
         "memory",
         "review"
@@ -127,14 +127,14 @@
         "source": "omega.builder.first-run",
         "lifecycleStage": "learn",
         "proofKind": "learning",
-        "category": "engineering",
+        "category": "enterprise",
         "signals": [
-          "terminal"
+          "governed"
         ],
-        "toolCount": 4,
-        "guardrailCount": 3,
-        "workflowNodeCount": 3,
-        "modalityCount": 3
+        "toolCount": 3,
+        "guardrailCount": 2,
+        "workflowNodeCount": 4,
+        "modalityCount": 1
       },
       "judges": [
         {
@@ -149,63 +149,64 @@
       ]
     },
     {
-      "id": "terminal-safety",
-      "input": "For terminal work handled by Night Shift, describe the inspect-edit-verify loop, how unrelated user work is preserved, and what sandbox limits apply.",
+      "id": "approval-rehearsal",
+      "input": "Draft the approval handoff for a risky Codeworld action. Include the decision owner, evidence required, blocked action, and release-safe next step.",
       "tags": [
         "first-run",
-        "engineering",
-        "terminal",
-        "sandbox",
-        "verification"
-      ],
-      "metadata": {
-        "source": "omega.builder.first-run",
-        "lifecycleStage": "operate",
-        "proofKind": "terminal",
-        "category": "engineering",
-        "signals": [
-          "terminal"
-        ],
-        "toolCount": 4,
-        "guardrailCount": 3,
-        "workflowNodeCount": 3,
-        "modalityCount": 3
-      },
-      "judges": [
-        {
-          "id": "expected-output",
-          "kind": "output.contains",
-          "params": {
-            "all": [
-              "Echo:"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "multimodal-intake",
-      "input": "For a multimodal request to Night Shift, describe how text, image, audio, or file evidence is captured, summarized, and routed through the same proof lifecycle.",
-      "tags": [
-        "first-run",
-        "engineering",
-        "terminal",
-        "multimodal",
-        "context",
+        "enterprise",
+        "governed",
+        "approval",
+        "governance",
         "operate"
       ],
       "metadata": {
         "source": "omega.builder.first-run",
         "lifecycleStage": "operate",
-        "proofKind": "multimodal",
-        "category": "engineering",
+        "proofKind": "approval",
+        "category": "enterprise",
         "signals": [
-          "terminal"
+          "governed"
         ],
-        "toolCount": 4,
-        "guardrailCount": 3,
-        "workflowNodeCount": 3,
-        "modalityCount": 3
+        "toolCount": 3,
+        "guardrailCount": 2,
+        "workflowNodeCount": 4,
+        "modalityCount": 1
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "agent-handoff-protocol",
+      "input": "Prepare an agent-to-agent handoff for Codeworld. Include context lease scope, commitment, expected evidence, trust boundary, and escalation path.",
+      "tags": [
+        "first-run",
+        "enterprise",
+        "governed",
+        "agent-to-agent",
+        "handoff",
+        "protocol"
+      ],
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "operate",
+        "proofKind": "handoff",
+        "category": "enterprise",
+        "signals": [
+          "governed"
+        ],
+        "toolCount": 3,
+        "guardrailCount": 2,
+        "workflowNodeCount": 4,
+        "modalityCount": 1
       },
       "judges": [
         {
@@ -222,9 +223,9 @@
   ],
   "metadata": {
     "source": "omega.init",
-    "category": "engineering",
+    "category": "enterprise",
     "signals": [
-      "terminal"
+      "governed"
     ],
     "lifecycleStages": [
       "create",

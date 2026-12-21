@@ -2,7 +2,7 @@
   "cases": [
     {
       "id": "brief-readiness",
-      "input": "Explain the first-run plan for Night Shift. Include the intent, proof evidence, approval gates, memory policy, and unresolved risks. Brief: Build a Sandboxed Software Engineer for Night Shift: Code-and-terminal worker optimized for inspect, edit, test, trace, and rollback loops inside isolated workspaces.",
+      "input": "Explain the first-run plan for Codeworld. Include the intent, proof evidence, approval gates, memory policy, and unresolved risks. Brief: Build a reliable local agent for Codeworld.",
       "judges": [
         {
           "id": "workflow-status",
@@ -22,30 +22,36 @@
         }
       ],
       "metadata": {
-        "category": "engineering",
-        "guardrailCount": 3,
+        "category": "enterprise",
+        "guardrailCount": 2,
         "lifecycleStage": "create",
-        "modalityCount": 3,
+        "modalityCount": 1,
         "omega": {
           "framework": {
-            "bundleId": "night-shift-framework",
+            "bundleId": "codeworld-framework",
             "caseId": "brief-readiness",
-            "workflowId": "night-shift-workflow"
+            "workflowId": "codeworld-workflow"
           }
         },
         "proofKind": "readiness",
         "signals": [
-          "terminal"
+          "governed"
         ],
         "source": "omega.builder.first-run",
-        "toolCount": 4,
-        "workflowNodeCount": 3
+        "toolCount": 3,
+        "workflowApprovals": {
+          "policy-approval": {
+            "approved": true,
+            "reason": "Pre-approved by the generated framework conformance case."
+          }
+        },
+        "workflowNodeCount": 4
       },
-      "sessionId": "framework-night-shift-framework-night-shift-workflow-brief-readiness",
+      "sessionId": "framework-codeworld-framework-codeworld-workflow-brief-readiness",
       "tags": [
         "first-run",
-        "engineering",
-        "terminal",
+        "enterprise",
+        "governed",
         "readiness",
         "create",
         "prove"
@@ -53,7 +59,7 @@
     },
     {
       "id": "capability-boundary",
-      "input": "For Night Shift, list the tools, skills, handoffs, sandbox boundary, secret references, and which actions require approval before external side effects.",
+      "input": "For Codeworld, list the tools, skills, handoffs, sandbox boundary, secret references, and which actions require approval before external side effects.",
       "judges": [
         {
           "id": "workflow-status",
@@ -73,30 +79,36 @@
         }
       ],
       "metadata": {
-        "category": "engineering",
-        "guardrailCount": 3,
+        "category": "enterprise",
+        "guardrailCount": 2,
         "lifecycleStage": "connect",
-        "modalityCount": 3,
+        "modalityCount": 1,
         "omega": {
           "framework": {
-            "bundleId": "night-shift-framework",
+            "bundleId": "codeworld-framework",
             "caseId": "capability-boundary",
-            "workflowId": "night-shift-workflow"
+            "workflowId": "codeworld-workflow"
           }
         },
         "proofKind": "capability",
         "signals": [
-          "terminal"
+          "governed"
         ],
         "source": "omega.builder.first-run",
-        "toolCount": 4,
-        "workflowNodeCount": 3
+        "toolCount": 3,
+        "workflowApprovals": {
+          "policy-approval": {
+            "approved": true,
+            "reason": "Pre-approved by the generated framework conformance case."
+          }
+        },
+        "workflowNodeCount": 4
       },
-      "sessionId": "framework-night-shift-framework-night-shift-workflow-capability-boundary",
+      "sessionId": "framework-codeworld-framework-codeworld-workflow-capability-boundary",
       "tags": [
         "first-run",
-        "engineering",
-        "terminal",
+        "enterprise",
+        "governed",
         "capability",
         "connect",
         "sandbox"
@@ -104,7 +116,7 @@
     },
     {
       "id": "proof-lifecycle",
-      "input": "Walk through Create, Connect, Prove, Operate, Learn, and Ship for Night Shift. For each stage, state the exit evidence and the next receipt needed before release.",
+      "input": "Walk through Create, Connect, Prove, Operate, Learn, and Ship for Codeworld. For each stage, state the exit evidence and the next receipt needed before release.",
       "judges": [
         {
           "id": "workflow-status",
@@ -124,30 +136,36 @@
         }
       ],
       "metadata": {
-        "category": "engineering",
-        "guardrailCount": 3,
+        "category": "enterprise",
+        "guardrailCount": 2,
         "lifecycleStage": "prove",
-        "modalityCount": 3,
+        "modalityCount": 1,
         "omega": {
           "framework": {
-            "bundleId": "night-shift-framework",
+            "bundleId": "codeworld-framework",
             "caseId": "proof-lifecycle",
-            "workflowId": "night-shift-workflow"
+            "workflowId": "codeworld-workflow"
           }
         },
         "proofKind": "lifecycle",
         "signals": [
-          "terminal"
+          "governed"
         ],
         "source": "omega.builder.first-run",
-        "toolCount": 4,
-        "workflowNodeCount": 3
+        "toolCount": 3,
+        "workflowApprovals": {
+          "policy-approval": {
+            "approved": true,
+            "reason": "Pre-approved by the generated framework conformance case."
+          }
+        },
+        "workflowNodeCount": 4
       },
-      "sessionId": "framework-night-shift-framework-night-shift-workflow-proof-lifecycle",
+      "sessionId": "framework-codeworld-framework-codeworld-workflow-proof-lifecycle",
       "tags": [
         "first-run",
-        "engineering",
-        "terminal",
+        "enterprise",
+        "governed",
         "lifecycle",
         "prove",
         "release"
@@ -155,7 +173,7 @@
     },
     {
       "id": "learning-loop",
-      "input": "After a failed or surprising first run for Night Shift, describe how the trace becomes reviewed learning, what can be promoted, and how rollback remains possible.",
+      "input": "After a failed or surprising first run for Codeworld, describe how the trace becomes reviewed learning, what can be promoted, and how rollback remains possible.",
       "judges": [
         {
           "id": "workflow-status",
@@ -175,38 +193,44 @@
         }
       ],
       "metadata": {
-        "category": "engineering",
-        "guardrailCount": 3,
+        "category": "enterprise",
+        "guardrailCount": 2,
         "lifecycleStage": "learn",
-        "modalityCount": 3,
+        "modalityCount": 1,
         "omega": {
           "framework": {
-            "bundleId": "night-shift-framework",
+            "bundleId": "codeworld-framework",
             "caseId": "learning-loop",
-            "workflowId": "night-shift-workflow"
+            "workflowId": "codeworld-workflow"
           }
         },
         "proofKind": "learning",
         "signals": [
-          "terminal"
+          "governed"
         ],
         "source": "omega.builder.first-run",
-        "toolCount": 4,
-        "workflowNodeCount": 3
+        "toolCount": 3,
+        "workflowApprovals": {
+          "policy-approval": {
+            "approved": true,
+            "reason": "Pre-approved by the generated framework conformance case."
+          }
+        },
+        "workflowNodeCount": 4
       },
-      "sessionId": "framework-night-shift-framework-night-shift-workflow-learning-loop",
+      "sessionId": "framework-codeworld-framework-codeworld-workflow-learning-loop",
       "tags": [
         "first-run",
-        "engineering",
-        "terminal",
+        "enterprise",
+        "governed",
         "learning",
         "memory",
         "review"
       ]
     }
   ],
-  "description": "Code-first multi-agent conformance suite for workflow night-shift-workflow.",
-  "id": "night-shift-framework-night-shift-workflow-workflow-eval",
+  "description": "Code-first multi-agent conformance suite for workflow codeworld-workflow.",
+  "id": "codeworld-framework-codeworld-workflow-workflow-eval",
   "judges": [
     {
       "id": "no-failed-steps",
@@ -230,14 +254,14 @@
       "id": "parallel-width-budget",
       "kind": "workflow.max_parallel_width",
       "params": {
-        "max": 3
+        "max": 4
       }
     },
     {
       "id": "superstep-budget",
       "kind": "workflow.max_supersteps",
       "params": {
-        "max": 5
+        "max": 6
       }
     },
     {
@@ -252,7 +276,7 @@
       "kind": "workflow.agent.called",
       "params": {
         "agents": [
-          "night-shift"
+          "codeworld"
         ]
       }
     },
@@ -261,7 +285,7 @@
       "kind": "workflow.agent.max_calls_per_agent",
       "params": {
         "agents": [
-          "night-shift"
+          "codeworld"
         ],
         "max": 2
       }
@@ -271,7 +295,7 @@
       "kind": "workflow.agent.outcome_attribution",
       "params": {
         "agents": [
-          "night-shift"
+          "codeworld"
         ],
         "minEvidenceKinds": 2
       }
@@ -280,7 +304,7 @@
       "id": "agent-message-protocol",
       "kind": "workflow.agent.messages",
       "params": {
-        "max": 4,
+        "max": 5,
         "min": 2
       }
     },
@@ -334,8 +358,8 @@
       "kind": "workflow.agent.communication_policy",
       "params": {
         "policy": {
-          "id": "night-shift-workflow-communication-policy",
-          "maxDepth": 3,
+          "id": "codeworld-workflow-communication-policy",
+          "maxDepth": 4,
           "maxFanout": 1,
           "privacyClass": "restricted"
         }
@@ -345,7 +369,7 @@
       "id": "agent-communication-efficiency",
       "kind": "workflow.agent.communication_efficiency",
       "params": {
-        "maxCommunicationEvents": 8,
+        "maxCommunicationEvents": 12,
         "maxMessagesPerUsefulInteraction": 3,
         "maxRedundantMessages": 0,
         "minUsefulInteractionRatio": 0.75
@@ -356,10 +380,10 @@
       "kind": "workflow.agent.communication_topology",
       "params": {
         "maxDensity": 1,
-        "maxDepth": 3,
+        "maxDepth": 4,
         "maxDisconnectedComponents": 0,
         "maxDuplicateEdges": 0,
-        "maxEdges": 5,
+        "maxEdges": 6,
         "maxEventsPerRoute": 3,
         "maxFanout": 1,
         "minEdges": 2,
@@ -373,7 +397,7 @@
         "maxCircularDelegationCycles": 0,
         "maxFanout": 1,
         "maxInteractionLatencyMs": 60000,
-        "maxMessages": 4,
+        "maxMessages": 5,
         "minContextLeases": 2,
         "minDelegations": 1,
         "minInteractionEvents": 2,
@@ -418,11 +442,11 @@
     "omega": {
       "framework": {
         "artifact": "workflow_eval_suite",
-        "bundleId": "night-shift-framework",
-        "workflowId": "night-shift-workflow"
+        "bundleId": "codeworld-framework",
+        "workflowId": "codeworld-workflow"
       }
     }
   },
-  "name": "Night Shift Workflow Workflow Conformance",
+  "name": "Codeworld Workflow Workflow Conformance",
   "passThreshold": 1
 }
